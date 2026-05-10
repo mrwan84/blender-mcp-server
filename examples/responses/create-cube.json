@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": "req-001",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"name\": \"HeroCube\",\n  \"type\": \"MESH\",\n  \"location\": [0, 0, 1],\n  \"rotation_euler\": [0, 0, 0],\n  \"scale\": [1.5, 1.5, 1.5],\n  \"dimensions\": [3, 3, 3],\n  \"hide_viewport\": false,\n  \"hide_render\": false,\n  \"hide_select\": false,\n  \"parent\": null,\n  \"collection\": \"Collection\"\n}"
+      }
+    ]
+  }
+}

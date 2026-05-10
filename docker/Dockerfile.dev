@@ -1,0 +1,15 @@
+# Dev image: full deps, source mounted, hot reload via `node --watch`.
+FROM node:20-alpine
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm install
+
+COPY . .
+
+ENV NODE_ENV=development \
+    LOG_FORMAT=pretty \
+    LOG_LEVEL=debug \
+    BLENDER_MCP_DEBUG=1
+
+CMD ["node", "--watch", "src/server.js"]

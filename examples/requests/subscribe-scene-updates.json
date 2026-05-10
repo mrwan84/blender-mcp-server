@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": "req-003",
+  "method": "tools/call",
+  "params": {
+    "name": "subscribe_scene_updates",
+    "arguments": {
+      "watch": {
+        "objects": true,
+        "materials": true,
+        "world": false
+      }
+    }
+  }
+}

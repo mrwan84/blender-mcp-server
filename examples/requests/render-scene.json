@@ -1,0 +1,17 @@
+{
+  "jsonrpc": "2.0",
+  "id": "req-002",
+  "method": "tools/call",
+  "params": {
+    "name": "render_scene",
+    "arguments": {
+      "output_path": "renders/hero.png",
+      "resolution_x": 1920,
+      "resolution_y": 1080,
+      "samples": 128,
+      "engine": "CYCLES",
+      "file_format": "PNG",
+      "background": false
+    }
+  }
+}

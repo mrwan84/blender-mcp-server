@@ -1,0 +1,31 @@
+# docker-compose for local development.
+#
+# Note: Blender itself is NOT containerized here — it runs on the host,
+# typically as a desktop application. The MCP server reaches into the host
+# via `host.docker.internal` (set as BLENDER_BRIDGE_HOST below).
+#
+# To run Blender headless on Linux you can extend this file with a
+# `blender` service that mounts /tmp/.X11-unix and DISPLAY, but that's a
+# project-specific decision and not part of the default compose flow.
+
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: blender-mcp-server:latest
+    stdin_open: true
+    tty: false
+    environment:
+      LOG_LEVEL: info
+      LOG_FORMAT: json
+      BLENDER_BRIDGE_HOST: host.docker.internal
+      BLENDER_BRIDGE_PORT: '9876'
+      BLENDER_BRIDGE_PATH: /mcp
+      BLENDER_PROJECT_ROOT: /workspace
+      BLENDER_ENABLE_RUN_PYTHON: 'false'
+    volumes:
+      - ./workspace:/workspace
+    extra_hosts:
+      # Required on Linux for `host.docker.internal` to resolve.
+      - "host.docker.internal:host-gateway"

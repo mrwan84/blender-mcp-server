@@ -1,0 +1,70 @@
+{
+  "name": "blender-mcp-server",
+  "version": "1.0.0",
+  "description": "Production-grade MCP (Model Context Protocol) server bridging AI agents to Blender via a WebSocket RPC bridge.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrwan84/blender-mcp-server.git"
+  },
+  "homepage": "https://github.com/mrwan84/blender-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/mrwan84/blender-mcp-server/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "src/server.js",
+  "bin": {
+    "blender-mcp-server": "src/server.js"
+  },
+  "files": [
+    "src",
+    "blender",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint \"src/**/*.js\" \"tests/**/*.js\"",
+    "lint:fix": "eslint --fix \"src/**/*.js\" \"tests/**/*.js\"",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"*.{json,md}\"",
+    "test": "vitest run --dir tests/unit",
+    "test:watch": "vitest --dir tests/unit",
+    "test:integration": "vitest run --dir tests/integration",
+    "test:all": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "inspector": "npx @modelcontextprotocol/inspector node src/server.js",
+    "prepublishOnly": "npm run lint && npm run test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "vitest": "^2.1.8"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "blender",
+    "bpy",
+    "ai-agent",
+    "claude",
+    "anthropic",
+    "websocket",
+    "rpc",
+    "3d"
+  ]
+}

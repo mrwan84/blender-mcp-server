@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": "req-001",
+  "method": "tools/call",
+  "params": {
+    "name": "create_object",
+    "arguments": {
+      "type": "cube",
+      "name": "HeroCube",
+      "location": [0, 0, 1],
+      "scale": [1.5, 1.5, 1.5]
+    }
+  }
+}

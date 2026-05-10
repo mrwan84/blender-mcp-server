@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "node",
+      "args": ["C:/Users/Admin/Desktop/MCP-Server-Blender/src/server.js"],
+      "env": {
+        "BLENDER_BRIDGE_HOST": "127.0.0.1",
+        "BLENDER_BRIDGE_PORT": "9876",
+        "BLENDER_BRIDGE_PATH": "/mcp",
+        "BLENDER_PROJECT_ROOT": "C:/Users/Admin/Desktop/blender-projects",
+        "BLENDER_ENABLE_RUN_PYTHON": "false",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
